@@ -16,6 +16,13 @@ export DEBIAN_FRONTEND=noninteractive
 # Needed only so the reinstall below can find sudo.
 apt_update_once
 
+# man-db's trigger off, because the example that purges sudo has to fit the replay's per-example
+# time limit, and on a fresh container that trigger rebuilds the manual page index from nothing.
+# Measured on this image, the first purge took longer than the limit with it and about half the
+# limit without it. Debian's man-db reads this file to decide whether its trigger runs at all, and
+# nothing on the page reads a manual page.
+rm -f /var/lib/man-db/auto-update
+
 if ! id newbie >/dev/null 2>&1; then
   useradd -m -s /bin/bash newbie
 fi

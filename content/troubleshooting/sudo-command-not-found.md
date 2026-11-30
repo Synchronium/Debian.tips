@@ -37,10 +37,11 @@ Debian's installer asks you to set a root password. What you answer decides this
   and adds your user to the `sudo` group. Ubuntu always does it this way.
 
 Ubuntu only ever does the second, which is why every tutorial assumes `sudo` is there. On
-Debian it is an ordinary optional package like any other:
+Debian it is an ordinary optional package like any other. `apt-cache show` prints a record for
+every version apt knows about, so `--no-all-versions` keeps it to the one apt would install:
 
 ```bash
-apt-cache show sudo | grep -E '^(Package|Priority):'
+apt-cache show --no-all-versions sudo | grep -E '^(Package|Priority):'
 ```
 ```
 Package: sudo
