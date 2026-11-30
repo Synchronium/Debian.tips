@@ -3,33 +3,33 @@ fixtures:
   - name: "site/"
     note: "the directory every example archives - `ls -lAR site`"
     from: "ls -lAR site"
-    content: |
+    content: |2
       site:
       total 12
-      drwxr-xr-x 2 user user 4096 Jul  5 15:35 css
-      drwxr-xr-x 2 user user 4096 Jul  5 15:35 img
-      -rw-r--r-- 1 user user   14 Jul  5 15:35 index.html
+      drwxr-xr-x 2 user user 4096 Nov  5 15:35 css
+      drwxr-xr-x 2 user user 4096 Nov  5 15:35 img
+      -rw-r--r-- 1 user user   14 Nov  5 15:35 index.html
 
       site/css:
       total 4
-      -rw-r--r-- 1 user user 20 Jul  5 15:35 style.css
+      -rw-r--r-- 1 user user 20 Nov  5 15:35 style.css
 
       site/img:
       total 20
-      -rw-r--r-- 1 user user 20480 Jul  5 15:35 logo.png
+      -rw-r--r-- 1 user user 20480 Nov  5 15:35 logo.png
   - name: "the working directory"
     note: "what sits alongside site/ - access.log for the compression comparison, two prebuilt archives, and empty restore targets"
     from: "ls -l"
-    content: |
+    content: |2
       total 224
-      -rw-r--r-- 1 user user 162000 Jul  5 15:35 access.log
-      drwxr-xr-x 2 user user   4096 Jul  5 15:35 backups
-      -rw-r--r-- 1 user user  30720 Jul  5 15:35 plain.tar
-      drwxr-xr-x 3 user user   4096 Jul  5 15:35 restore
-      drwxr-xr-x 2 user user   4096 Jul  5 15:35 restore2
-      drwxr-xr-x 4 user user   4096 Jul  5 15:35 site
-      -rw-r--r-- 1 user user   9915 Jul  5 15:35 site-backup.tar.gz
-      -rwxr-xr-x 1 user user     15 Jul  5 15:35 suid-file
+      -rw-r--r-- 1 user user 162000 Nov  5 15:35 access.log
+      drwxr-xr-x 2 user user   4096 Nov  5 15:35 backups
+      -rw-r--r-- 1 user user  30720 Nov  5 15:35 plain.tar
+      drwxr-xr-x 3 user user   4096 Nov  5 15:35 restore
+      drwxr-xr-x 2 user user   4096 Nov  5 15:35 restore2
+      drwxr-xr-x 4 user user   4096 Nov  5 15:35 site
+      -rw-r--r-- 1 user user   9916 Nov  5 15:35 site-backup.tar.gz
+      -rwxr-xr-x 1 user user     15 Nov  5 15:35 suid-file
 sections:
   - title: "Creating archives"
     intro: "The -c mode, with a compression flag and a filename."
@@ -156,7 +156,7 @@ sections:
           (images, video), expect all three to end up roughly the same size as
           the input.
         output: |2
-          389	app.tar.bz2
+          388	app.tar.bz2
           743	app.tar.gz
           308	app.tar.xz
         level: advanced
@@ -550,7 +550,7 @@ sections:
           even if the archived file had them, GNU tar's safe default so
           restoring an archive can't hand out privileges nobody asked for.
         output: |2
-          -rwxr-xr-x 1 user user 15 Jul  5 15:35 restore/suid-file
+          -rwxr-xr-x 1 user user 15 Nov  5 15:35 restore/suid-file
         level: advanced
         tags: [security]
       - title: "Restore permissions exactly, including setuid, with -p"
@@ -566,7 +566,7 @@ sections:
           silently recreate a setuid-root binary and hand anyone who can
           execute it a path to privilege escalation.
         output: |2
-          -rwsr-xr-x 1 user user 15 Jul  5 15:35 restore2/suid-file
+          -rwsr-xr-x 1 user user 15 Nov  5 15:35 restore2/suid-file
         level: advanced
         tags: [security]
         danger: true
@@ -581,7 +581,7 @@ sections:
           e.g. `tar -czf - site/ | ssh deb1 'tar -xzf - -C /srv/backups'`,
           without ever writing the archive to disk on either end.
         output: |2
-          9915
+          9916
         level: advanced
         tags: [networking]
       - title: "Compare a directory's size to its compressed archive"

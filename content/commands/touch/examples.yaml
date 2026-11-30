@@ -6,15 +6,15 @@ fixtures:
     content: |2
       site:
       total 16
-      drwxr-xr-x 2 user user 4096 Jun 15 10:00 assets
-      drwxr-xr-x 2 user user 4096 Jun 15 10:00 backups
-      -rw-r--r-- 1 user user   36 Jun  1 09:00 index.html
-      lrwxrwxrwx 1 user user    9 Jun 18 09:00 latest.css -> style.css
-      -rw-r--r-- 1 user user   33 Jun 20 09:00 style.css
+      drwxr-xr-x 2 user user 4096 Nov 15 10:00 assets
+      drwxr-xr-x 2 user user 4096 Nov 15 10:00 backups
+      -rw-r--r-- 1 user user   36 Nov  1 09:00 index.html
+      lrwxrwxrwx 1 user user    9 Nov 18 09:00 latest.css -> style.css
+      -rw-r--r-- 1 user user   33 Nov 20 09:00 style.css
 
       site/assets:
       total 4
-      -rw-r--r-- 1 user user 35 Jun 10 09:00 logo.svg
+      -rw-r--r-- 1 user user 35 Nov 10 09:00 logo.svg
 
       site/backups:
       total 0
@@ -115,15 +115,15 @@ sections:
       - title: "Move only the access time"
         code: touch -a -d "2026-02-02 08:00" site/index.html && stat --printf "access %.19x\nmodify %.19y\n" site/index.html
         description: "`-a` leaves the modification time where it was. `ls -lu` reads the access time back if you would rather not run `stat`, and a tool that sorts by age is almost always reading the modification time instead."
-        output: |
+        output: |2
           access 2026-02-02 08:00:00
-          modify 2026-06-01 09:00:00
+          modify 2026-11-01 09:00:00
         level: intermediate
       - title: "Move only the modification time"
         code: touch -m -d "2026-03-03 08:00" site/index.html && stat --printf "access %.19x\nmodify %.19y\n" site/index.html
         description: "`-m` sets the modification time instead, and it is the one you usually want. `--time=atime` and `--time=mtime` are the long spellings."
-        output: |
-          access 2026-06-01 09:00:00
+        output: |2
+          access 2026-11-01 09:00:00
           modify 2026-03-03 08:00:00
         level: intermediate
       - title: "Fail to set the change time"
@@ -170,9 +170,9 @@ sections:
       - title: "Copy the time from another file"
         code: touch -r site/style.css site/index.html && stat -c "%.19y %n" site/style.css site/index.html
         description: "`-r` (`--reference`) takes both times from the file you name. This is how you restore a timestamp you have just destroyed by editing something, provided you kept a copy."
-        output: |
-          2026-06-20 09:00:00 site/style.css
-          2026-06-20 09:00:00 site/index.html
+        output: |2
+          2026-11-20 09:00:00 site/style.css
+          2026-11-20 09:00:00 site/index.html
         level: intermediate
       - title: "Set several files to one time"
         code: touch -d "2025-04-04" site/index.html site/style.css && ls -l site/index.html site/style.css
@@ -188,25 +188,25 @@ sections:
       - title: "Touch through the link"
         code: touch -d "2026-05-05" site/latest.css && stat -c "%.19y %n" site/latest.css site/style.css
         description: "`latest.css` points at `style.css`, and it is `style.css` that moved. The link kept its own time, which `stat` is showing because it does not follow a link on its own."
-        output: |
-          2026-06-18 09:00:00 site/latest.css
+        output: |2
+          2026-11-18 09:00:00 site/latest.css
           2026-05-05 00:00:00 site/style.css
         level: intermediate
       - title: "Touch the link itself"
         code: touch -h -d "2026-05-05" site/latest.css && stat -c "%.19y %n" site/latest.css site/style.css
         description: "`-h` (`--no-dereference`) moves the link and leaves the target alone. The two lines have swapped over from the example above."
-        output: |
+        output: |2
           2026-05-05 00:00:00 site/latest.css
-          2026-06-20 09:00:00 site/style.css
+          2026-11-20 09:00:00 site/style.css
         level: advanced
 
   - title: "What it is actually for"
     intro: "Creating an empty file is the demonstration. Setting a time on purpose is the job."
     examples:
       - title: "Make a reference point for find"
-        code: touch -d "2026-06-15" marker && find site -newer marker | sort
+        code: touch -d "2026-11-15" marker && find site -newer marker | sort
         description: "Anything modified after the marker comes back. `find -newer` compares against a file rather than a duration. Counting days backwards with `-mtime` is harder to get right."
-        output: |
+        output: |2
           site
           site/assets
           site/backups
@@ -215,17 +215,17 @@ sections:
         level: intermediate
         tags: [search]
       - title: "Touch a directory rather than a file"
-        code: touch -d "2026-08-08" site/assets && stat -c "%.19y %n" site/assets site/assets/logo.svg
+        code: touch -d "2026-11-28" site/assets && stat -c "%.19y %n" site/assets site/assets/logo.svg
         description: "A directory has timestamps like anything else, and setting them says nothing about what is inside. `logo.svg` did not move."
-        output: |
-          2026-08-08 00:00:00 site/assets
-          2026-06-10 09:00:00 site/assets/logo.svg
+        output: |2
+          2026-11-28 00:00:00 site/assets
+          2026-11-10 09:00:00 site/assets/logo.svg
         level: intermediate
       - title: "Read a modification time without stat"
         code: date -r site/style.css "+%F"
         description: "`date -r` prints one file's modification time in whatever format you ask for. Shorter than a `stat` when a script wants the date as a string."
-        output: |
-          2026-06-20
+        output: |2
+          2026-11-20
         level: intermediate
         tags: [scripting]
       - title: "Leave a marker that a step has run"

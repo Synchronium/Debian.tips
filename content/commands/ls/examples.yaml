@@ -3,48 +3,48 @@ fixtures:
   - name: projects/
     note: "the same sample tree the find page uses: nested directories, two symlinks (one broken), a hidden directory, and files of deliberately different sizes, modes and ages"
     from: "ls -lAR projects"
-    content: |
+    content: |2
       projects:
       total 20
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 .hidden
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 backups
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 empty-dir
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 logs
-      drwxr-xr-x 3 user user 4096 Jun 26 10:00 src
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 .hidden
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 backups
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 empty-dir
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 logs
+      drwxr-xr-x 3 user user 4096 Nov 26 10:00 src
 
       projects/.hidden:
       total 4
-      -rw-r--r-- 1 user user 13 Jun 24 10:00 .env
+      -rw-r--r-- 1 user user 13 Nov 24 10:00 .env
 
       projects/backups:
       total 16
       -rw------- 1 user user 5120 May 31  2025 site-2026-01-01.tar.gz
-      -rw-r--r-- 1 user user 5120 Jun 15 15:30 site-2026-06-01.tar.gz
+      -rw-r--r-- 1 user user 5120 Nov 15 15:30 site-2026-06-01.tar.gz
 
       projects/empty-dir:
       total 0
 
       projects/logs:
       total 6156
-      -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-      -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
-      lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-      lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+      -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+      -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
+      lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+      lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
 
       projects/src:
       total 12
-      -rwxrwxrwx 1 user user    8 Jun 23 10:00 main.js
-      -rw-r--r-- 1 user user    8 Jun  1 09:00 util.js
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 vendor
+      -rwxrwxrwx 1 user user    8 Nov 23 10:00 main.js
+      -rw-r--r-- 1 user user    8 Nov  1 09:00 util.js
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 vendor
 
       projects/src/vendor:
       total 4
-      -rw-r--r-- 1 user user 7 Jun 22 10:00 lib.js
+      -rw-r--r-- 1 user user 7 Nov 22 10:00 lib.js
   - name: Meeting Notes (final).docx
     note: "an empty file whose name contains spaces and brackets, beside the tree rather than inside it"
     from: "ls -l 'Meeting Notes (final).docx'"
-    content: |
-      -rw-r--r-- 1 user user 0 Jun 27 11:00 Meeting Notes (final).docx
+    content: |2
+      -rw-r--r-- 1 user user 0 Nov 27 11:00 Meeting Notes (final).docx
 sections:
   - title: "Listing a directory"
     intro: "Remember that every listing on this page arrived through a pipe, so `ls` used its one-name-per-line form. At a terminal the same commands print in columns."
@@ -104,14 +104,14 @@ sections:
         code: ls -ld projects
         description: "`-ld` together is the useful form: the directory's own mode, owner and size, with none of its contents. The usual way to check a directory's permissions."
         output: |2
-          drwxr-xr-x 7 user user 4096 Jun 26 10:00 projects
+          drwxr-xr-x 7 user user 4096 Nov 26 10:00 projects
         level: intermediate
         tags: [permissions]
       - title: "List a single file"
         code: ls -l projects/src/main.js
         description: "Given a file rather than a directory, `ls` describes that file. Note the mode: this one is world-writable, which `ls -l` makes obvious at a glance."
         output: |2
-          -rwxrwxrwx 1 user user 8 Jun 23 10:00 projects/src/main.js
+          -rwxrwxrwx 1 user user 8 Nov 23 10:00 projects/src/main.js
         level: basic
       - title: "List two directories at once"
         code: ls -l projects/src projects/backups
@@ -120,13 +120,13 @@ sections:
           projects/backups:
           total 16
           -rw------- 1 user user 5120 May 31  2025 site-2026-01-01.tar.gz
-          -rw-r--r-- 1 user user 5120 Jun 15 15:30 site-2026-06-01.tar.gz
+          -rw-r--r-- 1 user user 5120 Nov 15 15:30 site-2026-06-01.tar.gz
 
           projects/src:
           total 12
-          -rwxrwxrwx 1 user user    8 Jun 23 10:00 main.js
-          -rw-r--r-- 1 user user    8 Jun  1 09:00 util.js
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 vendor
+          -rwxrwxrwx 1 user user    8 Nov 23 10:00 main.js
+          -rw-r--r-- 1 user user    8 Nov  1 09:00 util.js
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 vendor
         level: intermediate
       - title: "List an empty directory"
         code: 'ls projects/empty-dir; echo "exit: $?"'
@@ -162,10 +162,10 @@ sections:
         description: "The name is preceded by five columns, and a `total` line reports the blocks the entries occupy. Every entry here is a directory, hence the leading `d` and the 4096 size."
         output: |2
           total 16
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 backups
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 empty-dir
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 logs
-          drwxr-xr-x 3 user user 4096 Jun 26 10:00 src
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 backups
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 empty-dir
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 logs
+          drwxr-xr-x 3 user user 4096 Nov 26 10:00 src
         level: basic
         tags: [beginner]
       - title: "Read sizes as bytes"
@@ -173,20 +173,20 @@ sections:
         description: "Sizes are exact byte counts by default, which is right for a script and hard work for a person once the numbers get long."
         output: |2
           total 6156
-          -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-          -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
-          lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+          -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
+          lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
         level: basic
       - title: "Read sizes as human-readable units"
         code: ls -lh projects/logs
         description: "`-h` rounds to K, M and G using powers of 1024, and the `total` line is converted too. The single most-typed `ls` flag after `-l` itself."
         output: |2
           total 6.1M
-          -rw-r--r-- 1 user user  10K Jun 21 10:00 app.log
-          -rw-r--r-- 1 user user 6.0M Jun 20 10:00 big.log
-          lrwxrwxrwx 1 user user   14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user   12 Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user  10K Nov 21 10:00 app.log
+          -rw-r--r-- 1 user user 6.0M Nov 20 10:00 big.log
+          lrwxrwxrwx 1 user user   14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user   12 Nov 25 10:00 rotated-link -> app.log.1.gz
         level: basic
         tags: [beginner]
       - title: "Use powers of 1000 instead"
@@ -194,20 +194,20 @@ sections:
         description: "`--si` switches to powers of 1000, matching how drive manufacturers count. The same file is 6.0M either way here only because the rounding hides the difference."
         output: |2
           total 6.1M
-          -rw-r--r-- 1 user user  10K Jun 21 10:00 app.log
-          -rw-r--r-- 1 user user 6.0M Jun 20 10:00 big.log
-          lrwxrwxrwx 1 user user   14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user   12 Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user  10K Nov 21 10:00 app.log
+          -rw-r--r-- 1 user user 6.0M Nov 20 10:00 big.log
+          lrwxrwxrwx 1 user user   14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user   12 Nov 25 10:00 rotated-link -> app.log.1.gz
         level: advanced
       - title: "Report every size in a fixed unit"
         code: ls -l --block-size=K projects/logs
         description: "`--block-size` rounds every size to the unit you name, so the column stays comparable instead of mixing K and M. Note that a 14-byte symlink rounds up to 1K."
         output: |2
           total 6156K
-          -rw-r--r-- 1 user user   10K Jun 21 10:00 app.log
-          -rw-r--r-- 1 user user 6144K Jun 20 10:00 big.log
-          lrwxrwxrwx 1 user user    1K Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user    1K Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user   10K Nov 21 10:00 app.log
+          -rw-r--r-- 1 user user 6144K Nov 20 10:00 big.log
+          lrwxrwxrwx 1 user user    1K Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user    1K Nov 25 10:00 rotated-link -> app.log.1.gz
         level: advanced
       - title: "Show allocated blocks rather than byte counts"
         code: ls -s projects/logs
@@ -224,20 +224,20 @@ sections:
         description: "`-G` suppresses the group, which is noise whenever every file belongs to its owner's own group."
         output: |2
           total 6156
-          -rw-r--r-- 1 user   10240 Jun 21 10:00 app.log
-          -rw-r--r-- 1 user 6291456 Jun 20 10:00 big.log
-          lrwxrwxrwx 1 user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user   10240 Nov 21 10:00 app.log
+          -rw-r--r-- 1 user 6291456 Nov 20 10:00 big.log
+          lrwxrwxrwx 1 user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
         level: intermediate
       - title: "Use the long format without the group in one flag"
         code: ls -l -o projects/logs
         description: "`-o` is `-l` with the group column already dropped, so it does the same job as `-lG` in fewer characters."
         output: |2
           total 6156
-          -rw-r--r-- 1 user   10240 Jun 21 10:00 app.log
-          -rw-r--r-- 1 user 6291456 Jun 20 10:00 big.log
-          lrwxrwxrwx 1 user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user   10240 Nov 21 10:00 app.log
+          -rw-r--r-- 1 user 6291456 Nov 20 10:00 big.log
+          lrwxrwxrwx 1 user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
         level: intermediate
       - title: "Read just the total line"
         code: ls -l projects | head -1
@@ -283,7 +283,7 @@ sections:
         description: "Naming a hidden directory lists it normally; the dot only affects whether it shows up in its parent's listing. `-A` is needed again for the hidden file inside it."
         output: |2
           total 4
-          -rw-r--r-- 1 user user 13 Jun 24 10:00 .env
+          -rw-r--r-- 1 user user 13 Nov 24 10:00 .env
         level: intermediate
 
   - title: "Changing the order"
@@ -294,10 +294,10 @@ sections:
         description: "`-t` orders by mtime rather than name. The symlinks were touched last, so they come first."
         output: |2
           total 6156
-          lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
-          -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-          -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
+          lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+          -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
         level: intermediate
         tags: [beginner]
       - title: "Sort by time with the newest last"
@@ -305,10 +305,10 @@ sections:
         description: "`-r` reverses it, so the most recent entry is the final line. The form to use on a long listing, where the top scrolls away and the bottom does not."
         output: |2
           total 6156
-          -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
-          -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-          lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
-          lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
+          -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
+          -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+          lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
+          lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
         level: intermediate
         tags: [one-liners]
       - title: "Sort by size, largest first"
@@ -316,49 +316,49 @@ sections:
         description: "`-S` orders by byte count. Symlinks sort by their own size rather than their target's, which is why both land at the bottom."
         output: |2
           total 6156
-          -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
-          -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-          lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
+          -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+          lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
         level: intermediate
       - title: "Sort by size, smallest first"
         code: ls -lSr projects/logs
         description: "The same reversal applies to `-S`, which finds the smallest files rather than the largest."
         output: |2
           total 6156
-          lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
-          lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-          -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-          -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
+          lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
+          lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+          -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+          -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
         level: intermediate
       - title: "Sort by extension"
         code: ls -lX projects/src
         description: "`-X` groups by whatever follows the final dot, with entries that have no extension first. Directories have none, so `vendor` leads."
         output: |2
           total 12
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 vendor
-          -rwxrwxrwx 1 user user    8 Jun 23 10:00 main.js
-          -rw-r--r-- 1 user user    8 Jun  1 09:00 util.js
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 vendor
+          -rwxrwxrwx 1 user user    8 Nov 23 10:00 main.js
+          -rw-r--r-- 1 user user    8 Nov  1 09:00 util.js
         level: advanced
       - title: "Reverse the default name order"
         code: ls -lr projects
         description: "With no other sort flag, `-r` simply reverses the alphabetical listing."
         output: |2
           total 16
-          drwxr-xr-x 3 user user 4096 Jun 26 10:00 src
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 logs
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 empty-dir
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 backups
+          drwxr-xr-x 3 user user 4096 Nov 26 10:00 src
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 logs
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 empty-dir
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 backups
         level: basic
       - title: "Sort names containing numbers naturally"
         code: ls -lv projects/logs
         description: "`-v` compares runs of digits as numbers, so `app10.log` would follow `app9.log` instead of preceding it. With no numbered names here it matches the default order."
         output: |2
           total 6156
-          -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-          -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
-          lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+          -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
+          lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
         level: advanced
       - title: "Put directories before files"
         code: ls --group-directories-first projects
@@ -379,17 +379,17 @@ sections:
         output: |2
           total 16
           -rw------- 1 user user 5120 May 31  2025 site-2026-01-01.tar.gz
-          -rw-r--r-- 1 user user 5120 Jun 15 15:30 site-2026-06-01.tar.gz
+          -rw-r--r-- 1 user user 5120 Nov 15 15:30 site-2026-06-01.tar.gz
         level: intermediate
       - title: "Print dates in a consistent format"
         code: ls -l --time-style=long-iso projects/logs
         description: "`long-iso` gives `2026-06-21 10:00` for every entry regardless of age, which is what you want whenever the output will be sorted, compared or parsed."
         output: |2
           total 6156
-          -rw-r--r-- 1 user user   10240 2026-06-21 10:00 app.log
-          -rw-r--r-- 1 user user 6291456 2026-06-20 10:00 big.log
-          lrwxrwxrwx 1 user user      14 2026-06-25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user      12 2026-06-25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user   10240 2026-11-21 10:00 app.log
+          -rw-r--r-- 1 user user 6291456 2026-11-20 10:00 big.log
+          lrwxrwxrwx 1 user user      14 2026-11-25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user      12 2026-11-25 10:00 rotated-link -> app.log.1.gz
         level: intermediate
         tags: [one-liners]
       - title: "Print the full timestamp with timezone"
@@ -398,27 +398,27 @@ sections:
         output: |2
           total 16
           -rw------- 1 user user 5120 2025-05-31 12:00:00.000000000 +0000 site-2026-01-01.tar.gz
-          -rw-r--r-- 1 user user 5120 2026-06-15 15:30:00.000000000 +0000 site-2026-06-01.tar.gz
+          -rw-r--r-- 1 user user 5120 2026-11-15 15:30:00.000000000 +0000 site-2026-06-01.tar.gz
         level: advanced
       - title: "Choose the date format yourself"
         code: ls -l --time-style=+%Y-%m-%d projects/logs
         description: "A leading `+` takes a [date](/commands/date/)-style format string, so the timestamp can be cut down to just the part being read."
         output: |2
           total 6156
-          -rw-r--r-- 1 user user   10240 2026-06-21 app.log
-          -rw-r--r-- 1 user user 6291456 2026-06-20 big.log
-          lrwxrwxrwx 1 user user      14 2026-06-25 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user      12 2026-06-25 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user   10240 2026-11-21 app.log
+          -rw-r--r-- 1 user user 6291456 2026-11-20 big.log
+          lrwxrwxrwx 1 user user      14 2026-11-25 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user      12 2026-11-25 rotated-link -> app.log.1.gz
         level: advanced
       - title: "Show the access time instead"
         code: ls -lu projects/logs
         description: "`-u` reports when each file was last read rather than last written. Most systems mount with `relatime`, which only updates it once a day, so it is a weaker signal than it looks."
         output: |2
           total 6156
-          -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-          -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
-          lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-          lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+          -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+          -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
+          lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
         level: advanced
       - title: "Show the inode change time"
         code: ls -lc projects/logs
@@ -440,19 +440,19 @@ sections:
         code: ls -l projects/logs/main-link.js
         description: "The `l` in the first column marks a symlink, and the arrow gives its target. The size, 14, is the length of the target path rather than the size of the file it names."
         output: |2
-          lrwxrwxrwx 1 user user 14 Jun 25 10:00 projects/logs/main-link.js -> ../src/main.js
+          lrwxrwxrwx 1 user user 14 Nov 25 10:00 projects/logs/main-link.js -> ../src/main.js
         level: intermediate
       - title: "Describe the target instead of the link"
         code: ls -lL projects/logs/main-link.js
         description: "`-L` dereferences, so the mode, size and time all belong to `main.js`. The name printed is still the one you asked for, which makes this easy to misread."
         output: |2
-          -rwxrwxrwx 1 user user 8 Jun 23 10:00 projects/logs/main-link.js
+          -rwxrwxrwx 1 user user 8 Nov 23 10:00 projects/logs/main-link.js
         level: advanced
       - title: "List a symlink whose target is gone"
         code: ls -l projects/logs/rotated-link
         description: "A broken link lists exactly like a working one, with no error and no marker. `ls -lL` on this would fail instead, which is one way to find them."
         output: |2
-          lrwxrwxrwx 1 user user 12 Jun 25 10:00 projects/logs/rotated-link -> app.log.1.gz
+          lrwxrwxrwx 1 user user 12 Nov 25 10:00 projects/logs/rotated-link -> app.log.1.gz
         level: advanced
       - title: "Mark each entry with its type"
         code: ls -F projects
@@ -513,13 +513,13 @@ sections:
         output: |2
           projects/src:
           total 12
-          -rwxrwxrwx 1 user user    8 Jun 23 10:00 main.js
-          -rw-r--r-- 1 user user    8 Jun  1 09:00 util.js
-          drwxr-xr-x 2 user user 4096 Jun 26 10:00 vendor
+          -rwxrwxrwx 1 user user    8 Nov 23 10:00 main.js
+          -rw-r--r-- 1 user user    8 Nov  1 09:00 util.js
+          drwxr-xr-x 2 user user 4096 Nov 26 10:00 vendor
 
           projects/src/vendor:
           total 4
-          -rw-r--r-- 1 user user 7 Jun 22 10:00 lib.js
+          -rw-r--r-- 1 user user 7 Nov 22 10:00 lib.js
         level: intermediate
 
   - title: "Names that need quoting"
@@ -553,5 +553,5 @@ sections:
         code: ls -l 'Meeting Notes (final).docx'
         description: "The quoting on the command line is the shell's business rather than `ls`'s: without it the shell would pass three separate arguments."
         output: |2
-          -rw-r--r-- 1 user user 0 Jun 27 11:00 Meeting Notes (final).docx
+          -rw-r--r-- 1 user user 0 Nov 27 11:00 Meeting Notes (final).docx
         level: intermediate

@@ -235,7 +235,7 @@ sections:
       - title: "Leave a newer destination file alone"
         code: |-
           rsync -a site/ backup/
-          touch -d "2026-06-01 12:00:00" backup/index.html
+          touch -d "2026-11-01 12:00:00" backup/index.html
           rsync -aiu site/ backup/
           echo "(nothing transferred)"
           ls -l backup/index.html
@@ -244,7 +244,7 @@ sections:
           a copy edited at the far end is not overwritten by an older original.
         output: |2
           (nothing transferred)
-          -rw-r--r-- 1 user user 14 Jun  1 12:00 backup/index.html
+          -rw-r--r-- 1 user user 14 Nov  1 12:00 backup/index.html
         level: intermediate
         tags: [files]
       - title: "Skip files the destination already has"

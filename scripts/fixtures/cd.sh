@@ -24,5 +24,5 @@ chmod 755 depot depot/inner
 
 # Set explicitly for the same reason `mk_site_tree` sets its own: a directory created by this
 # script carries the moment the container was built, and the `fixtures:` block prints a listing.
-touch -d "2026-06-15 10:00:00" depot depot/inner
-touch -h -d "2026-06-18 09:00:00" site/shortcut
+touch -d "2026-11-15 10:00:00" depot depot/inner
+touch -h -d "2026-11-18 09:00:00" site/shortcut

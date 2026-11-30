@@ -5,8 +5,8 @@ fixtures:
     from: "ls -l /srv/images"
     content: |2
       total 20912
-      -rw-r--r-- 1 root root 16777216 Jun 15 10:00 blank.img
-      -rw-r--r-- 1 root root 33554432 Jun 15 10:00 data.img
+      -rw-r--r-- 1 root root 16777216 Nov 15 10:00 blank.img
+      -rw-r--r-- 1 root root 33554432 Nov 15 10:00 data.img
 sections:
   - title: "Attaching a filesystem"
     intro: "A filesystem in a file needs a loop device standing in for a disk. `losetup` makes one, or `mount -o loop` makes one and mounts it in a single step. On real hardware the device is `/dev/sda1` or similar and neither step is needed."
@@ -47,9 +47,9 @@ sections:
           findmnt -no TARGET /mnt/archive
           ls -ld /mnt/archive
         description: "`--mkdir` makes the directory if it is missing, which saves the `mkdir` that otherwise precedes half the `mount` commands anyone types. The mode it gives the new directory comes from the mounted filesystem's root, not from the umask."
-        output: |
+        output: |2
           /mnt/archive
-          drwxr-xr-x 4 root root 1024 Jun 15 10:00 /mnt/archive
+          drwxr-xr-x 4 root root 1024 Nov 15 10:00 /mnt/archive
         level: intermediate
       - title: "Mount by label instead of device"
         code: |-
@@ -206,11 +206,11 @@ sections:
           mount -o loop /srv/images/data.img /mnt/data
           ls -l /mnt/data
         description: "An ordinary directory listing, which is the point: once mounted there is nothing special about the path. `lost+found` is 12K because `mkfs` preallocates its directory blocks."
-        output: |
+        output: |2
           total 14
-          drwxr-xr-x 2 root root  1024 Jun 15 10:00 backups
-          drwx------ 2 root root 12288 Jun 15 10:00 lost+found
-          -rw-r--r-- 1 root root    26 Jun  1 09:00 notes.txt
+          drwxr-xr-x 2 root root  1024 Nov 15 10:00 backups
+          drwx------ 2 root root 12288 Nov 15 10:00 lost+found
+          -rw-r--r-- 1 root root    26 Nov  1 09:00 notes.txt
         level: basic
 
   - title: "Options"

@@ -19,7 +19,7 @@ mk_projects
 # `du` and `ls -l` disagree by the whole size of the file.
 truncate -s 100M disk-image.img
 chmod 644 disk-image.img
-touch -d "2026-06-26 10:00:00" disk-image.img
+touch -d "2026-11-26 10:00:00" disk-image.img
 chown user:user disk-image.img 2>/dev/null || true
 
 # Two names for one inode. `du` counts the blocks once per traversal and skips the second name,
@@ -37,5 +37,5 @@ chmod 755 snapshots
 # Pinned for the same reason mk_projects pins its own: the fixture block shows an `ls -l`, and an
 # unpinned mtime puts today's date on the page, which is correct on the day it is captured and
 # wrong the next.
-touch -d "2026-06-26 10:00:00" snapshots/monday.tar snapshots
+touch -d "2026-11-26 10:00:00" snapshots/monday.tar snapshots
 chown -R user:user snapshots 2>/dev/null || true

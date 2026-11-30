@@ -15,5 +15,5 @@ mk_projects
 
 : > 'Meeting Notes (final).docx'
 chmod 644 'Meeting Notes (final).docx'
-touch -d "2026-06-27 11:00:00" 'Meeting Notes (final).docx'
+touch -d "2026-11-27 11:00:00" 'Meeting Notes (final).docx'
 chown user:user 'Meeting Notes (final).docx' 2>/dev/null || true

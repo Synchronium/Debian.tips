@@ -6,15 +6,15 @@ fixtures:
     content: |2
       site:
       total 16
-      drwxr-xr-x 2 user user 4096 Jun 15 10:00 assets
-      drwxr-xr-x 2 user user 4096 Jun 15 10:00 backups
-      -rw-r--r-- 1 user user   36 Jun  1 09:00 index.html
-      lrwxrwxrwx 1 user user    9 Jun 18 09:00 latest.css -> style.css
-      -rw-r--r-- 1 user user   33 Jun 20 09:00 style.css
+      drwxr-xr-x 2 user user 4096 Nov 15 10:00 assets
+      drwxr-xr-x 2 user user 4096 Nov 15 10:00 backups
+      -rw-r--r-- 1 user user   36 Nov  1 09:00 index.html
+      lrwxrwxrwx 1 user user    9 Nov 18 09:00 latest.css -> style.css
+      -rw-r--r-- 1 user user   33 Nov 20 09:00 style.css
 
       site/assets:
       total 4
-      -rw-r--r-- 1 user user 35 Jun 10 09:00 logo.svg
+      -rw-r--r-- 1 user user 35 Nov 10 09:00 logo.svg
 
       site/backups:
       total 0
@@ -269,30 +269,30 @@ sections:
       - title: "Read a file's modification time"
         code: date -r site/index.html
         description: "The same time [ls -l](/commands/ls/) shows in a column and [stat](/commands/stat/) prints as `%y`, in `date`'s own default format."
-        output: |
-          Mon Jun  1 09:00:00 UTC 2026
+        output: |2
+          Sun Nov  1 09:00:00 UTC 2026
         level: basic
         tags: [files]
       - title: "Format a file's timestamp"
         code: date -r site/style.css "+%F"
         description: "A format string applies to `-r` exactly as it does to `-d`, so this is the short way to get a file's date into a variable."
-        output: |
-          2026-06-20
+        output: |2
+          2026-11-20
         level: basic
         tags: [files, scripting]
       - title: "Date several files in a loop"
         code: for f in site/index.html site/style.css; do echo "$(date -r "$f" +%F) $f"; done
         description: "`-r` takes one file, so more than one needs a loop. [stat](/commands/stat/) accepts a list and is the better tool once there are many."
-        output: |
-          2026-06-01 site/index.html
-          2026-06-20 site/style.css
+        output: |2
+          2026-11-01 site/index.html
+          2026-11-20 site/style.css
         level: intermediate
         tags: [files, scripting]
       - title: "Convert a timestamp stat gave you"
         code: date -d "@$(stat -c %Y site/index.html)" "+%F %T"
         description: "[stat -c %Y](/commands/stat/) is the modification time as epoch seconds, and `@` reads it back. Worth knowing because `stat` can produce the number for anything on the filesystem while `date -r` is limited to a modification time."
-        output: |
-          2026-06-01 09:00:00
+        output: |2
+          2026-11-01 09:00:00
         level: advanced
         tags: [files, scripting]
   - title: "Time zones"

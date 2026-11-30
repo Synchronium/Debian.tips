@@ -62,10 +62,10 @@ chmod 600 locked                          # readable, but not executable: names 
 # --- timestamps --------------------------------------------------------------------
 # Pinned so the `ls -l` output every example prints is stable. locked/ is set before it
 # is made unreadable above, so this list deliberately excludes it.
-touch -d "2026-08-12 21:45:00" notes.txt deploy.sh report.csv id_rsa tool a.txt b.txt c.txt blank.txt backup.sh
-touch -d "2026-08-12 21:45:00" data shared data/locked.txt
-touch -h -d "2026-08-12 21:45:00" notes-link
-touch -d "2026-08-12 21:45:00" project/scripts/deploy.sh project/data/report.csv \
+touch -d "2026-11-12 21:45:00" notes.txt deploy.sh report.csv id_rsa tool a.txt b.txt c.txt blank.txt backup.sh
+touch -d "2026-11-12 21:45:00" data shared data/locked.txt
+touch -h -d "2026-11-12 21:45:00" notes-link
+touch -d "2026-11-12 21:45:00" project/scripts/deploy.sh project/data/report.csv \
   project/secrets/id_rsa project/notes.txt project/oops.txt
-touch -d "2026-08-12 21:45:00" project project/scripts project/data project/secrets
-touch -d "2026-08-12 21:45:00" locked
+touch -d "2026-11-12 21:45:00" project project/scripts project/data project/secrets
+touch -d "2026-11-12 21:45:00" locked

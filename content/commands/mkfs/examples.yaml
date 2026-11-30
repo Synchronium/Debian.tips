@@ -5,8 +5,8 @@ fixtures:
     from: "ls -l /srv/images"
     content: |2
       total 20912
-      -rw-r--r-- 1 root root 16777216 Jun 15 10:00 blank.img
-      -rw-r--r-- 1 root root 33554432 Jun 15 10:00 data.img
+      -rw-r--r-- 1 root root 16777216 Nov 15 10:00 blank.img
+      -rw-r--r-- 1 root root 33554432 Nov 15 10:00 data.img
 sections:
   - title: "Making one"
     intro: "`-q` on every example, because the ordinary output reports progress with backspaces and padding. A successful `mkfs` prints nothing and says so only through its exit status."

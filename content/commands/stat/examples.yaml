@@ -6,15 +6,15 @@ fixtures:
     content: |2
       site:
       total 16
-      drwxr-xr-x 2 user user 4096 Jun 15 10:00 assets
-      drwxr-xr-x 2 user user 4096 Jun 15 10:00 backups
-      -rw-r--r-- 1 user user   36 Jun  1 09:00 index.html
-      lrwxrwxrwx 1 user user    9 Jun 18 09:00 latest.css -> style.css
-      -rw-r--r-- 1 user user   33 Jun 20 09:00 style.css
+      drwxr-xr-x 2 user user 4096 Nov 15 10:00 assets
+      drwxr-xr-x 2 user user 4096 Nov 15 10:00 backups
+      -rw-r--r-- 1 user user   36 Nov  1 09:00 index.html
+      lrwxrwxrwx 1 user user    9 Nov 18 09:00 latest.css -> style.css
+      -rw-r--r-- 1 user user   33 Nov 20 09:00 style.css
 
       site/assets:
       total 4
-      -rw-r--r-- 1 user user 35 Jun 10 09:00 logo.svg
+      -rw-r--r-- 1 user user 35 Nov 10 09:00 logo.svg
 
       site/backups:
       total 0
@@ -95,7 +95,7 @@ sections:
         code: "stat -t site/index.html | cut -d' ' -f1-6,9-13,16"
         description: "`-t` (`--terse`) prints the fields in a fixed order with single spaces between them, for something else to split: name, size, blocks, mode in hex, uid, gid, the device in hex, the inode, the link count, the major and minor numbers of a device file, the four timestamps as epoch seconds, and the I/O block size. The `cut` drops the device, the inode and the last two timestamps, which belong to the machine and to the moment the file was made, and keeps what describes the file itself."
         output: |2
-          site/index.html 36 8 81a4 1000 1000 1 0 0 1780304400 1780304400 4096
+          site/index.html 36 8 81a4 1000 1000 1 0 0 1793523600 1793523600 4096
         level: advanced
         tags: [scripting]
   - title: "Mode and ownership"
@@ -135,9 +135,9 @@ sections:
       - title: "Compare with what ls -l prints"
         code: stat -c "%a %A %U %G %s %n" site/index.html; ls -l site/index.html
         description: "The same fields, minus the date and the link count. `ls` puts them in an arrangement of its own choosing, whereas `stat` puts them in yours, so anything reading the line downstream can be told where to look."
-        output: |
+        output: |2
           644 -rw-r--r-- user user 36 site/index.html
-          -rw-r--r-- 1 user user 36 Jun  1 09:00 site/index.html
+          -rw-r--r-- 1 user user 36 Nov  1 09:00 site/index.html
         level: intermediate
         tags: [permissions, files]
       - title: "Check a mode after changing it"
@@ -193,38 +193,38 @@ sections:
       - title: "Read the modification time"
         code: stat -c "%y %n" site/index.html
         description: "Nanoseconds and the UTC offset come as standard. Most filesystems record whatever precision they keep, and this one stores zeroes because [touch -d](/commands/touch/) set the time to a whole second."
-        output: |
-          2026-06-01 09:00:00.000000000 +0000 site/index.html
+        output: |2
+          2026-11-01 09:00:00.000000000 +0000 site/index.html
         level: basic
         tags: [files]
       - title: "Cut the fraction and the offset off"
         code: stat -c "%.19y %n" site/index.html site/style.css
         description: "`%.19y` keeps the first 19 characters, which is the date and the time to the second. Any width works, so `%.10y` gives the date alone."
-        output: |
-          2026-06-01 09:00:00 site/index.html
-          2026-06-20 09:00:00 site/style.css
+        output: |2
+          2026-11-01 09:00:00 site/index.html
+          2026-11-20 09:00:00 site/style.css
         level: intermediate
         tags: [files]
       - title: "Read the access and modification times together"
         code: stat -c "%.19x accessed, %.19y modified" site/style.css
         description: "Anything outside the specifiers is printed literally, so a format string can label its own fields."
-        output: |
-          2026-06-20 09:00:00 accessed, 2026-06-20 09:00:00 modified
+        output: |2
+          2026-11-20 09:00:00 accessed, 2026-11-20 09:00:00 modified
         level: basic
         tags: [files]
       - title: "Read a time as seconds since the epoch"
         code: stat -c "%Y %n" site/index.html site/style.css
         description: "An integer sorts and subtracts. Every date format `stat` can print is awkward to compare in a shell, and these are just numbers."
-        output: |
-          1780304400 site/index.html
-          1781946000 site/style.css
+        output: |2
+          1793523600 site/index.html
+          1795165200 site/style.css
         level: intermediate
         tags: [scripting]
       - title: "Turn an epoch time back into a date"
         code: date -d @$(stat -c %Y site/index.html) "+%A %-d %B %Y"
         description: "[date -d @seconds](/commands/date/) reads the number back, and its own format string decides how it looks."
-        output: |
-          Monday 1 June 2026
+        output: |2
+          Sunday 1 November 2026
         level: intermediate
         tags: [scripting, one-liners]
       - title: "Work out how old a file is"
@@ -239,15 +239,15 @@ sections:
       - title: "Find the newest of a set of files"
         code: stat -c "%Y %n" site/*.css site/*.html | sort -rn | head -1
         description: "Epoch seconds first, sorted numerically in reverse. [ls -t](/commands/ls/) answers the same question for a directory, and this version works on any list of names you can build."
-        output: |
-          1781946000 site/style.css
+        output: |2
+          1795165200 site/style.css
         level: advanced
         tags: [scripting, one-liners]
       - title: "Watch a chmod move the change time"
         code: before=$(stat -c %Z site/index.html); sleep 1; chmod 600 site/index.html; after=$(stat -c %Z site/index.html); echo "modified $(stat -c %.19y site/index.html)"; [ "$after" -gt "$before" ] && echo "change time moved"
         description: "The contents were never touched, so the modification time stands still while the change time follows the `chmod`. `%Z` gives each reading as a number, which is what makes them comparable in a shell. A backup tool that compares modification times alone misses permission changes for this reason."
-        output: |
-          modified 2026-06-01 09:00:00
+        output: |2
+          modified 2026-11-01 09:00:00
           change time moved
         level: advanced
         tags: [files, sysadmin]
@@ -286,9 +286,9 @@ sections:
         tags: [files]
       - title: "Read the target's timestamp"
         code: stat --dereference -c "%.19y %n" site/latest.css
-        description: "The 20 June here belongs to `style.css`; the link itself carries the 18th. Any script comparing timestamps through a symlink has to say which of the two it means."
-        output: |
-          2026-06-20 09:00:00 site/latest.css
+        description: "The 20 November here belongs to `style.css`; the link itself carries the 18th. Any script comparing timestamps through a symlink has to say which of the two it means."
+        output: |2
+          2026-11-20 09:00:00 site/latest.css
         level: advanced
         tags: [files, scripting]
       - title: "Describe a link whose target is gone"

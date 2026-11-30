@@ -3,46 +3,46 @@ fixtures:
   - name: "./"
     note: "the modes every example starts from - `ls -l`, before any of them run"
     from: "ls -l"
-    content: |
+    content: |2
       total 28
-      -rw-r--r-- 1 user user    0 Aug 12 21:45 a.txt
-      -rw-r--r-- 1 user user    0 Aug 12 21:45 b.txt
-      -rw-r--r-- 1 user user   18 Aug 12 21:45 backup.sh
-      ---------- 1 user user    0 Aug 12 21:45 blank.txt
-      -rw-r--r-- 1 user user    0 Aug 12 21:45 c.txt
-      drwxr-xr-x 2 user user 4096 Aug 12 21:45 data
-      -rwxr--r-- 1 user user   20 Aug 12 21:45 deploy.sh
-      -rw------- 1 user user    0 Aug 12 21:45 id_rsa
-      drw------- 2 user user 4096 Aug 12 21:45 locked
-      lrwxrwxrwx 1 user user    9 Aug 12 21:45 notes-link -> notes.txt
-      -rw-r--r-- 1 user user    0 Aug 12 21:45 notes.txt
-      drwxr-xr-x 5 user user 4096 Aug 12 21:45 project
-      -rw-r--r-- 1 user user    0 Aug 12 21:45 report.csv
-      drwxr-xr-x 2 user user 4096 Aug 12 21:45 shared
-      -rwxr-xr-x 1 user user   20 Aug 12 21:45 tool
+      -rw-r--r-- 1 user user    0 Nov 12 21:45 a.txt
+      -rw-r--r-- 1 user user    0 Nov 12 21:45 b.txt
+      -rw-r--r-- 1 user user   18 Nov 12 21:45 backup.sh
+      ---------- 1 user user    0 Nov 12 21:45 blank.txt
+      -rw-r--r-- 1 user user    0 Nov 12 21:45 c.txt
+      drwxr-xr-x 2 user user 4096 Nov 12 21:45 data
+      -rwxr--r-- 1 user user   20 Nov 12 21:45 deploy.sh
+      -rw------- 1 user user    0 Nov 12 21:45 id_rsa
+      drw------- 2 user user 4096 Nov 12 21:45 locked
+      lrwxrwxrwx 1 user user    9 Nov 12 21:45 notes-link -> notes.txt
+      -rw-r--r-- 1 user user    0 Nov 12 21:45 notes.txt
+      drwxr-xr-x 5 user user 4096 Nov 12 21:45 project
+      -rw-r--r-- 1 user user    0 Nov 12 21:45 report.csv
+      drwxr-xr-x 2 user user 4096 Nov 12 21:45 shared
+      -rwxr-xr-x 1 user user   20 Nov 12 21:45 tool
   - name: "project/"
     note: "the tree the recursive and auditing examples walk - `oops.txt` is the world-writable one"
     from: "ls -lR project"
-    content: |
+    content: |2
       project:
       total 12
-      drwxr-xr-x 2 user user 4096 Aug 12 21:45 data
-      -rw-r--r-- 1 user user    0 Aug 12 21:45 notes.txt
-      -rw-rw-rw- 1 user user    0 Aug 12 21:45 oops.txt
-      drwxr-xr-x 2 user user 4096 Aug 12 21:45 scripts
-      drwxr-xr-x 2 user user 4096 Aug 12 21:45 secrets
+      drwxr-xr-x 2 user user 4096 Nov 12 21:45 data
+      -rw-r--r-- 1 user user    0 Nov 12 21:45 notes.txt
+      -rw-rw-rw- 1 user user    0 Nov 12 21:45 oops.txt
+      drwxr-xr-x 2 user user 4096 Nov 12 21:45 scripts
+      drwxr-xr-x 2 user user 4096 Nov 12 21:45 secrets
 
       project/data:
       total 0
-      -rw-r--r-- 1 user user 0 Aug 12 21:45 report.csv
+      -rw-r--r-- 1 user user 0 Nov 12 21:45 report.csv
 
       project/scripts:
       total 4
-      -rw-r--r-- 1 user user 20 Aug 12 21:45 deploy.sh
+      -rw-r--r-- 1 user user 20 Nov 12 21:45 deploy.sh
 
       project/secrets:
       total 0
-      -rw------- 1 user user 0 Aug 12 21:45 id_rsa
+      -rw------- 1 user user 0 Nov 12 21:45 id_rsa
 sections:
   - title: "Reading and setting basic permissions"
     intro: "Numeric mode for the common case, symbolic mode for a single-bit tweak."
@@ -51,27 +51,27 @@ sections:
         code: "chmod 644 notes.txt && ls -l notes.txt"
         description: "The most common numeric mode: the owner can read and write, everyone else can only read."
         output: |2
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 notes.txt
         level: basic
         tags: [beginner]
       - title: "Add execute permission for the owner only"
         code: "chmod u+x deploy.sh && ls -l deploy.sh"
         description: "`u` targets the owner, `+x` adds execute without touching read, write, or the group/other bits."
         output: |2
-          -rwxr--r-- 1 user user 20 Aug 12 21:45 deploy.sh
+          -rwxr--r-- 1 user user 20 Nov 12 21:45 deploy.sh
         level: basic
         tags: [beginner]
       - title: "Remove write permission from group and other"
         code: "chmod go-w notes.txt && ls -l notes.txt"
         description: "Combine two classes (`g` and `o`) in one operator. Owner permissions are untouched."
         output: |2
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 notes.txt
         level: basic
       - title: "Add read permission for everyone"
         code: "chmod a+r notes.txt && ls -l notes.txt"
         description: "`a` means all three classes at once: owner, group, and other."
         output: |2
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 notes.txt
         level: basic
       - title: "Set an exact permission set with symbolic mode"
         code: "chmod u=rwx,g=rx,o=r deploy.sh && ls -l deploy.sh"
@@ -79,7 +79,7 @@ sections:
           `=` assigns exactly the listed permissions to a class, clearing any others it had.
           Comma-separate multiple class assignments in a single command.
         output: |2
-          -rwxr-xr-- 1 user user 20 Aug 12 21:45 deploy.sh
+          -rwxr-xr-- 1 user user 20 Nov 12 21:45 deploy.sh
         level: intermediate
       - title: "Check a file's current mode as a number"
         code: stat --format '%a %n' deploy.sh
@@ -96,14 +96,14 @@ sections:
         code: "chmod 755 deploy.sh && ls -l deploy.sh"
         description: "`rwxr-xr-x`: the owner can edit and run it, everyone else can only run it. The standard mode for scripts and compiled binaries."
         output: |2
-          -rwxr-xr-x 1 user user 20 Aug 12 21:45 deploy.sh
+          -rwxr-xr-x 1 user user 20 Nov 12 21:45 deploy.sh
         level: basic
         tags: [beginner]
       - title: "Set a plain data file to the standard mode"
         code: "chmod 644 report.csv && ls -l report.csv"
         description: "`rw-r--r--`: the owner can edit it, everyone else can read it. What most new files should end up at."
         output: |2
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 report.csv
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 report.csv
         level: basic
       - title: "Lock a private key down to owner-only"
         code: "chmod 600 id_rsa && ls -l id_rsa"
@@ -111,38 +111,38 @@ sections:
           `rw-------`: only the owner can read or write it, nobody else can even list its
           contents. SSH refuses to use a private key with looser permissions than this.
         output: |2
-          -rw------- 1 user user 0 Aug 12 21:45 id_rsa
+          -rw------- 1 user user 0 Nov 12 21:45 id_rsa
         level: basic
         tags: [ssh, security]
       - title: "Lock a directory down to owner-only"
         code: "chmod 700 data/ && ls -ld data"
         description: "`rwx------`: only the owner can list, enter, or modify this directory at all."
         output: |2
-          drwx------ 2 user user 4096 Aug 12 21:45 data
+          drwx------ 2 user user 4096 Nov 12 21:45 data
         level: basic
       - title: "Make a file group-writable for shared editing"
         code: "chmod 664 notes.txt && ls -l notes.txt"
         description: "`rw-rw-r--`: owner and group can both edit it, other can only read. Useful in a shared project directory with a common group."
         output: |2
-          -rw-rw-r-- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-rw-r-- 1 user user 0 Nov 12 21:45 notes.txt
         level: basic
       - title: "Restrict a config file to owner and group, no others"
         code: "chmod 640 notes.txt && ls -l notes.txt"
         description: "`rw-r-----`: owner can edit, group can read, other has no access at all."
         output: |2
-          -rw-r----- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-r----- 1 user user 0 Nov 12 21:45 notes.txt
         level: basic
       - title: "Restrict a directory to owner-write, group-browse"
         code: "chmod 750 data/ && ls -ld data"
         description: "`rwxr-x---`: owner has full control, group can look inside and read files, other has nothing. A common mode for a team's working directory."
         output: |2
-          drwxr-x--- 2 user user 4096 Aug 12 21:45 data
+          drwxr-x--- 2 user user 4096 Nov 12 21:45 data
         level: basic
       - title: "A leading zero is the same as no leading zero"
         code: "chmod 0644 notes.txt && ls -l notes.txt"
         description: "The fourth (special-bits) digit defaults to 0, so `0644` and `644` do the same thing. You'll see the four-digit form in scripts that also set setuid/setgid/sticky."
         output: |2
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 notes.txt
         level: intermediate
 
   - title: "Symbolic operators: +, -, and ="
@@ -152,32 +152,32 @@ sections:
         code: "chmod +x deploy.sh && ls -l deploy.sh"
         description: "With no class letter given, `chmod` acts on all three classes, the same as `a+x`, but honours the current umask on new bits."
         output: |2
-          -rwxr-xr-x 1 user user 20 Aug 12 21:45 deploy.sh
+          -rwxr-xr-x 1 user user 20 Nov 12 21:45 deploy.sh
         level: basic
         tags: [beginner]
       - title: "Add a permission to more than one class at once"
         code: "chmod u+x,g+x deploy.sh && ls -l deploy.sh"
         description: "Comma-separate multiple class-operator pairs to change several classes differently in one command."
         output: |2
-          -rwxr-xr-- 1 user user 20 Aug 12 21:45 deploy.sh
+          -rwxr-xr-- 1 user user 20 Nov 12 21:45 deploy.sh
         level: intermediate
       - title: "Strip every permission from other"
         code: "chmod o-rwx notes.txt && ls -l notes.txt"
         description: "`o-rwx` removes read, write, and execute for other in one go, without needing to know what other currently had."
         output: |2
-          -rw-r----- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-r----- 1 user user 0 Nov 12 21:45 notes.txt
         level: intermediate
       - title: "Copy the owner's permissions onto the group"
         code: "chmod g=u notes.txt && ls -l notes.txt"
         description: "`g=u` sets the group's bits to match whatever the owner currently has, instead of listing them out by hand."
         output: |2
-          -rw-rw-r-- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-rw-r-- 1 user user 0 Nov 12 21:45 notes.txt
         level: intermediate
       - title: "Remove execute from every class"
         code: "chmod a-x deploy.sh && ls -l deploy.sh"
         description: "Turns an executable back into a plain file without affecting its read or write bits."
         output: |2
-          -rw-r--r-- 1 user user 20 Aug 12 21:45 deploy.sh
+          -rw-r--r-- 1 user user 20 Nov 12 21:45 deploy.sh
         level: basic
       - title: "Add read, write, and conditional execute in one operator"
         code: "chmod u+rwX blank.txt && ls -l blank.txt"
@@ -186,7 +186,7 @@ sections:
           set for someone, or if it's a directory. On a plain non-executable file like this one,
           the `X` has no effect; only `rw` gets added.
         output: |2
-          -rw------- 1 user user 0 Aug 12 21:45 blank.txt
+          -rw------- 1 user user 0 Nov 12 21:45 blank.txt
         level: advanced
       - title: "= without a class still respects the umask"
         code: "chmod =rwx notes.txt && ls -l notes.txt"
@@ -195,7 +195,7 @@ sections:
           explicit `a=rwx` it's filtered through the current umask (`0022` here), so group and
           other lose the write bit that a bare `777` would have kept.
         output: |2
-          -rwxr-xr-x 1 user user 0 Aug 12 21:45 notes.txt
+          -rwxr-xr-x 1 user user 0 Nov 12 21:45 notes.txt
         level: advanced
         tags: [scripting]
 
@@ -206,18 +206,18 @@ sections:
         code: "chmod 600 a.txt b.txt c.txt && ls -l a.txt b.txt c.txt"
         description: "`chmod` accepts any number of targets after the mode; each gets the same change."
         output: |2
-          -rw------- 1 user user 0 Aug 12 21:45 a.txt
-          -rw------- 1 user user 0 Aug 12 21:45 b.txt
-          -rw------- 1 user user 0 Aug 12 21:45 c.txt
+          -rw------- 1 user user 0 Nov 12 21:45 a.txt
+          -rw------- 1 user user 0 Nov 12 21:45 b.txt
+          -rw------- 1 user user 0 Nov 12 21:45 c.txt
         level: basic
       - title: "Set the same mode on every file matching a glob"
         code: "chmod 644 *.txt && ls -l a.txt b.txt c.txt notes.txt"
         description: "The shell expands `*.txt` before `chmod` ever runs, so this touches every matching file in the current directory, not just the ones you're thinking of. Check with `ls *.txt` first if you're unsure what will match."
         output: |2
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 a.txt
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 b.txt
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 c.txt
-          -rw-r--r-- 1 user user 0 Aug 12 21:45 notes.txt
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 a.txt
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 b.txt
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 c.txt
+          -rw-r--r-- 1 user user 0 Nov 12 21:45 notes.txt
         level: basic
 
   - title: "Changing permissions recursively"
@@ -239,7 +239,7 @@ sections:
         code: "find project -type f -name \"*.sh\" -exec chmod +x {} \\; && ls -l project/scripts/deploy.sh"
         description: "Restrict the `-exec` further with `-name` so only matching files get the execute bit, leaving other file types at their existing mode."
         output: |2
-          -rwxr-xr-x 1 user user 20 Aug 12 21:45 project/scripts/deploy.sh
+          -rwxr-xr-x 1 user user 20 Nov 12 21:45 project/scripts/deploy.sh
         level: intermediate
         tags: [scripting]
       - title: "Pipe find into xargs for the same effect"
@@ -283,10 +283,10 @@ sections:
           and world-executable, with no prompt and no way back except restoring from a backup or
           re-applying the original permissions by hand. Prefer the type-aware find commands above.
         output: |2
-          drwxr-xr-x 5 user user 4096 Aug 12 21:45 project
-          drwxr-xr-x 2 user user 4096 Aug 12 21:45 project/data
-          -rwxr-xr-x 1 user user    0 Aug 12 21:45 project/data/report.csv
-          -rwxr-xr-x 1 user user    0 Aug 12 21:45 project/secrets/id_rsa
+          drwxr-xr-x 5 user user 4096 Nov 12 21:45 project
+          drwxr-xr-x 2 user user 4096 Nov 12 21:45 project/data
+          -rwxr-xr-x 1 user user    0 Nov 12 21:45 project/data/report.csv
+          -rwxr-xr-x 1 user user    0 Nov 12 21:45 project/secrets/id_rsa
         level: advanced
         tags: [sysadmin]
         danger: true
@@ -301,14 +301,14 @@ sections:
           instead of the creating user's primary group. Shows as an `s` in the group execute
           slot.
         output: |2
-          drwxr-sr-x 2 user user 4096 Aug 12 21:45 shared
+          drwxr-sr-x 2 user user 4096 Nov 12 21:45 shared
         level: advanced
         tags: [sysadmin]
       - title: "Set setgid and full group access in one numeric mode"
         code: "chmod 2775 shared/ && ls -ld shared"
         description: "The leading `2` sets setgid; `775` gives owner and group full access and other read/execute. A common mode for a shared team directory."
         output: |2
-          drwxrwsr-x 2 user user 4096 Aug 12 21:45 shared
+          drwxrwsr-x 2 user user 4096 Nov 12 21:45 shared
         level: advanced
         tags: [sysadmin]
       - title: "Set setuid on an executable"
@@ -319,7 +319,7 @@ sections:
           on compiled binaries: the Linux kernel deliberately ignores the setuid bit on
           `#!`-scripts for security reasons, even though `chmod` still applies it to the file.
         output: |2
-          -rwsr-xr-x 1 user user 20 Aug 12 21:45 tool
+          -rwsr-xr-x 1 user user 20 Nov 12 21:45 tool
         level: advanced
         tags: [security]
       - title: "Remove setuid and setgid"
@@ -335,14 +335,14 @@ sections:
           access to the directory itself. This is how `/tmp` stays shared but not a
           free-for-all.
         output: |2
-          drwxr-xr-t 2 user user 4096 Aug 12 21:45 shared
+          drwxr-xr-t 2 user user 4096 Nov 12 21:45 shared
         level: advanced
         tags: [sysadmin]
       - title: "Set sticky plus full permissions in one numeric mode, like /tmp"
         code: "chmod 1777 shared/ && ls -ld shared"
         description: "The leading `1` sets sticky; `777` gives everyone full access. Matches the mode `/tmp` uses on a standard Debian install."
         output: |2
-          drwxrwxrwt 2 user user 4096 Aug 12 21:45 shared
+          drwxrwxrwt 2 user user 4096 Nov 12 21:45 shared
         level: advanced
         tags: [sysadmin]
 
@@ -353,8 +353,8 @@ sections:
         code: "chmod 600 notes-link && ls -l notes-link notes.txt"
         description: "By default `chmod` dereferences a symlink and changes whatever it points to. The link itself always shows `rwxrwxrwx` and that never changes."
         output: |2
-          lrwxrwxrwx 1 user user 9 Aug 12 21:45 notes-link -> notes.txt
-          -rw------- 1 user user 0 Aug 12 21:45 notes.txt
+          lrwxrwxrwx 1 user user 9 Nov 12 21:45 notes-link -> notes.txt
+          -rw------- 1 user user 0 Nov 12 21:45 notes.txt
         level: intermediate
       - title: "Try to change the symlink itself instead of its target"
         code: chmod -hv 644 notes-link
@@ -374,7 +374,7 @@ sections:
         code: "chmod --reference=deploy.sh notes.txt && ls -l notes.txt"
         description: "Sets notes.txt to whatever mode deploy.sh currently has, instead of spelling the mode out. Useful in scripts that need to match an existing file's permissions exactly."
         output: |2
-          -rwxr--r-- 1 user user 0 Aug 12 21:45 notes.txt
+          -rwxr--r-- 1 user user 0 Nov 12 21:45 notes.txt
         level: intermediate
         tags: [scripting]
       - title: "Only print a line when the mode actually changes"

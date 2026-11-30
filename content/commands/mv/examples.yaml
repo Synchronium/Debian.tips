@@ -6,15 +6,15 @@ fixtures:
     content: |2
       site:
       total 16
-      drwxr-xr-x 2 user user 4096 Jun 15 10:00 assets
-      drwxr-xr-x 2 user user 4096 Jun 15 10:00 backups
-      -rw-r--r-- 1 user user   36 Jun  1 09:00 index.html
-      lrwxrwxrwx 1 user user    9 Jun 18 09:00 latest.css -> style.css
-      -rw-r--r-- 1 user user   33 Jun 20 09:00 style.css
+      drwxr-xr-x 2 user user 4096 Nov 15 10:00 assets
+      drwxr-xr-x 2 user user 4096 Nov 15 10:00 backups
+      -rw-r--r-- 1 user user   36 Nov  1 09:00 index.html
+      lrwxrwxrwx 1 user user    9 Nov 18 09:00 latest.css -> style.css
+      -rw-r--r-- 1 user user   33 Nov 20 09:00 style.css
 
       site/assets:
       total 4
-      -rw-r--r-- 1 user user 35 Jun 10 09:00 logo.svg
+      -rw-r--r-- 1 user user 35 Nov 10 09:00 logo.svg
 
       site/backups:
       total 0
@@ -231,7 +231,7 @@ sections:
         tags: [scripting]
       - title: "Move only if the source is newer"
         code: touch -d 2026-01-01 old.css && mv -uv site/style.css old.css; echo "exit $?"
-        description: "`-u` (`--update`) skips a destination that is the same age or newer. `old.css` is dated January and `style.css` June, so the move goes ahead."
+        description: "`-u` (`--update`) skips a destination that is the same age or newer. `old.css` is dated January and `style.css` November, so the move goes ahead."
         output: |
           renamed 'site/style.css' -> 'old.css'
           exit 0

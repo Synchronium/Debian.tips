@@ -3,55 +3,55 @@ fixtures:
   - name: projects/
     note: "the same sample tree the find and ls pages use: nested directories, two symlinks (one broken), a hidden directory, and files of deliberately different sizes, modes and ages"
     from: "ls -lAR projects"
-    content: |
+    content: |2
       projects:
       total 20
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 .hidden
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 backups
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 empty-dir
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 logs
-      drwxr-xr-x 3 user user 4096 Jun 26 10:00 src
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 .hidden
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 backups
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 empty-dir
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 logs
+      drwxr-xr-x 3 user user 4096 Nov 26 10:00 src
 
       projects/.hidden:
       total 4
-      -rw-r--r-- 1 user user 13 Jun 24 10:00 .env
+      -rw-r--r-- 1 user user 13 Nov 24 10:00 .env
 
       projects/backups:
       total 16
       -rw------- 1 user user 5120 May 31  2025 site-2026-01-01.tar.gz
-      -rw-r--r-- 1 user user 5120 Jun 15 15:30 site-2026-06-01.tar.gz
+      -rw-r--r-- 1 user user 5120 Nov 15 15:30 site-2026-06-01.tar.gz
 
       projects/empty-dir:
       total 0
 
       projects/logs:
       total 6156
-      -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-      -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
-      lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-      lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+      -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+      -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
+      lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+      lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
 
       projects/src:
       total 12
-      -rwxrwxrwx 1 user user    8 Jun 23 10:00 main.js
-      -rw-r--r-- 1 user user    8 Jun  1 09:00 util.js
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 vendor
+      -rwxrwxrwx 1 user user    8 Nov 23 10:00 main.js
+      -rw-r--r-- 1 user user    8 Nov  1 09:00 util.js
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 vendor
 
       projects/src/vendor:
       total 4
-      -rw-r--r-- 1 user user 7 Jun 22 10:00 lib.js
+      -rw-r--r-- 1 user user 7 Nov 22 10:00 lib.js
   - name: disk-image.img
     note: "a sparse file: 100M long with nothing written into it. `ls -ls` prints the allocated size first and the length second, so the leading `0` is the whole point of it."
     from: "ls -ls disk-image.img"
-    content: |
-      0 -rw-r--r-- 1 user user 104857600 Jun 26 10:00 disk-image.img
+    content: |2
+      0 -rw-r--r-- 1 user user 104857600 Nov 26 10:00 disk-image.img
   - name: snapshots/
     note: "two names for one 2M file, made with `ln`. The `2` in the link-count column is what tells them apart from two separate files of the same size."
     from: "ls -lA snapshots"
-    content: |
+    content: |2
       total 4096
-      -rw-r--r-- 2 user user 2097152 Jun 26 10:00 monday.tar
-      -rw-r--r-- 2 user user 2097152 Jun 26 10:00 tuesday.tar
+      -rw-r--r-- 2 user user 2097152 Nov 26 10:00 monday.tar
+      -rw-r--r-- 2 user user 2097152 Nov 26 10:00 tuesday.tar
 sections:
   - title: "Totals for a directory"
     intro: "`-s` asks for one summary line instead of a line per directory, and `-h` scales the number to a unit you can read. Together they are most of what anyone types."
@@ -487,14 +487,14 @@ sections:
         code: du --time -h projects/backups
         description: "`--time` inserts the newest mtime found anywhere in the tree as a middle column. It answers whether a large directory is still in use before you delete it."
         output: |2
-          20K	2026-06-26 10:00	projects/backups
+          20K	2026-11-26 10:00	projects/backups
         level: advanced
         tags: [disk, sysadmin]
       - title: "Choose the time format"
         code: du --time --time-style=+%Y-%m-%d -h projects/backups
         description: "`--time-style` takes a [date](/commands/date/)-style format string after a `+`, along with the names `full-iso`, `long-iso` and `iso`."
         output: |2
-          20K	2026-06-26	projects/backups
+          20K	2026-11-26	projects/backups
         level: advanced
         tags: [disk]
       - title: "Stay on one filesystem"

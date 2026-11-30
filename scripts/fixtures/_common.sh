@@ -93,16 +93,16 @@ chmod 755 . backups logs src src/vendor .hidden empty-dir
 # src/util.js is the -newer reference: everything listed below it is newer, and
 # site-2026-01-01.tar.gz is the only thing older (and the only -mtime +365 match).
 touch -d "2025-05-31 12:00:00" backups/site-2026-01-01.tar.gz
-touch -d "2026-06-01 09:00:00" src/util.js
-touch -d "2026-06-15 15:30:00" backups/site-2026-06-01.tar.gz
-touch -d "2026-06-20 10:00:00" logs/big.log
-touch -d "2026-06-21 10:00:00" logs/app.log
-touch -d "2026-06-22 10:00:00" src/vendor/lib.js
-touch -d "2026-06-23 10:00:00" src/main.js
-touch -d "2026-06-24 10:00:00" .hidden/.env
-touch -h -d "2026-06-25 10:00:00" logs/main-link.js logs/rotated-link
-touch -d "2026-06-26 10:00:00" backups logs src src/vendor .hidden empty-dir
-touch -d "2026-06-26 10:00:00" .   # the tree root, so the fixture listing does not drift
+touch -d "2026-11-01 09:00:00" src/util.js
+touch -d "2026-11-15 15:30:00" backups/site-2026-06-01.tar.gz
+touch -d "2026-11-20 10:00:00" logs/big.log
+touch -d "2026-11-21 10:00:00" logs/app.log
+touch -d "2026-11-22 10:00:00" src/vendor/lib.js
+touch -d "2026-11-23 10:00:00" src/main.js
+touch -d "2026-11-24 10:00:00" .hidden/.env
+touch -h -d "2026-11-25 10:00:00" logs/main-link.js logs/rotated-link
+touch -d "2026-11-26 10:00:00" backups logs src src/vendor .hidden empty-dir
+touch -d "2026-11-26 10:00:00" .   # the tree root, so the fixture listing does not drift
 
 cd ..
 chown -R user:user projects 2>/dev/null || true
@@ -133,12 +133,12 @@ ln -s style.css site/latest.css
 chmod 644 site/index.html site/style.css site/assets/logo.svg notes.txt
 chmod 755 site site/assets site/backups
 
-touch -d "2026-06-01 09:00:00" site/index.html
-touch -d "2026-06-20 09:00:00" site/style.css
-touch -d "2026-06-10 09:00:00" site/assets/logo.svg
-touch -d "2026-06-10 09:00:00" notes.txt
-touch -h -d "2026-06-18 09:00:00" site/latest.css
-touch -d "2026-06-15 10:00:00" site/assets site/backups site
+touch -d "2026-11-01 09:00:00" site/index.html
+touch -d "2026-11-20 09:00:00" site/style.css
+touch -d "2026-11-10 09:00:00" site/assets/logo.svg
+touch -d "2026-11-10 09:00:00" notes.txt
+touch -h -d "2026-11-18 09:00:00" site/latest.css
+touch -d "2026-11-15 10:00:00" site/assets site/backups site
 chown -R user:user site notes.txt 2>/dev/null || true
 ) }
 mk_users_csv() { cat > users.csv <<'EOF'
@@ -421,13 +421,13 @@ mk_loop_disks() {
   yes "site backup payload" | head -c 20480 > /mnt/data/backups/site.tar
   chmod 644 /mnt/data/notes.txt /mnt/data/backups/site.tar
   chmod 755 /mnt/data/backups
-  touch -d "2026-06-01 09:00:00" /mnt/data/notes.txt
-  touch -d "2026-06-10 09:00:00" /mnt/data/backups/site.tar
-  touch -d "2026-06-15 10:00:00" /mnt/data/backups
+  touch -d "2026-11-01 09:00:00" /mnt/data/notes.txt
+  touch -d "2026-11-10 09:00:00" /mnt/data/backups/site.tar
+  touch -d "2026-11-15 10:00:00" /mnt/data/backups
   # lost+found is made by mkfs rather than by this script, so its timestamp is the moment the
   # fixture ran. A page listing the mounted filesystem would print today's date on that one line.
-  touch -d "2026-06-15 10:00:00" /mnt/data/lost+found
-  touch -d "2026-06-15 10:00:00" /mnt/data
+  touch -d "2026-11-15 10:00:00" /mnt/data/lost+found
+  touch -d "2026-11-15 10:00:00" /mnt/data
   umount /mnt/data
   losetup -d "$loop"
 
@@ -437,7 +437,7 @@ mk_loop_disks() {
 
   # Both images are listed on the pages, so their timestamps are pinned like any other fixture's.
   chmod 644 /srv/images/data.img /srv/images/blank.img
-  touch -d "2026-06-15 10:00:00" /srv/images/data.img /srv/images/blank.img /srv/images
+  touch -d "2026-11-15 10:00:00" /srv/images/data.img /srv/images/blank.img /srv/images
 
   # blkid keeps what it probed in a cache outside the page's working directory, so an example
   # that changes a label or a uuid would otherwise be answered from the old reading for every

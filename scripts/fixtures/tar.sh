@@ -33,9 +33,9 @@ chmod 644 site/index.html site/img/logo.png site/css/style.css access.log
 chmod 755 site site/img site/css restore restore2 backups
 
 # --- timestamps, before anything is archived ---------------------------------------
-touch -d "2026-07-05 15:35:00" site/index.html site/img/logo.png site/css/style.css
-touch -d "2026-07-05 15:35:00" site/img site/css site
-touch -d "2026-07-05 15:35:00" access.log suid-file
+touch -d "2026-11-05 15:35:00" site/index.html site/img/logo.png site/css/style.css
+touch -d "2026-11-05 15:35:00" site/img site/css site
+touch -d "2026-11-05 15:35:00" access.log suid-file
 # Everything is pinned, including index.html. A live mtime lands in the tar header and
 # shifts the compressed size by a byte between runs, which breaks the "stream to stdout
 # | wc -c" example. The "-mtime -1" example makes its own recent change instead.
@@ -43,9 +43,9 @@ touch -d "2026-07-05 15:35:00" access.log suid-file
 # --- prebuilt archives the later sections read -------------------------------------
 tar --sort=name -czf site-backup.tar.gz site/
 tar --sort=name -cf plain.tar site/
-touch -d "2026-07-05 15:35:00" site-backup.tar.gz plain.tar
+touch -d "2026-11-05 15:35:00" site-backup.tar.gz plain.tar
 
 # restore/ already holds an extracted copy, so the -k ("keep existing") example has
 # something to refuse to overwrite.
 tar -xzf site-backup.tar.gz -C restore/
-touch -d "2026-07-05 15:35:00" restore restore2 backups
+touch -d "2026-11-05 15:35:00" restore restore2 backups

@@ -3,43 +3,43 @@ fixtures:
   - name: "projects/"
     note: "the tree every example below searches - `ls -lAR projects`"
     from: "ls -lAR projects"
-    content: |
+    content: |2
       projects:
       total 20
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 .hidden
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 backups
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 empty-dir
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 logs
-      drwxr-xr-x 3 user user 4096 Jun 26 10:00 src
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 .hidden
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 backups
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 empty-dir
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 logs
+      drwxr-xr-x 3 user user 4096 Nov 26 10:00 src
 
       projects/.hidden:
       total 4
-      -rw-r--r-- 1 user user 13 Jun 24 10:00 .env
+      -rw-r--r-- 1 user user 13 Nov 24 10:00 .env
 
       projects/backups:
       total 16
       -rw------- 1 user user 5120 May 31  2025 site-2026-01-01.tar.gz
-      -rw-r--r-- 1 user user 5120 Jun 15 15:30 site-2026-06-01.tar.gz
+      -rw-r--r-- 1 user user 5120 Nov 15 15:30 site-2026-06-01.tar.gz
 
       projects/empty-dir:
       total 0
 
       projects/logs:
       total 6156
-      -rw-r--r-- 1 user user   10240 Jun 21 10:00 app.log
-      -rw-r--r-- 1 user user 6291456 Jun 20 10:00 big.log
-      lrwxrwxrwx 1 user user      14 Jun 25 10:00 main-link.js -> ../src/main.js
-      lrwxrwxrwx 1 user user      12 Jun 25 10:00 rotated-link -> app.log.1.gz
+      -rw-r--r-- 1 user user   10240 Nov 21 10:00 app.log
+      -rw-r--r-- 1 user user 6291456 Nov 20 10:00 big.log
+      lrwxrwxrwx 1 user user      14 Nov 25 10:00 main-link.js -> ../src/main.js
+      lrwxrwxrwx 1 user user      12 Nov 25 10:00 rotated-link -> app.log.1.gz
 
       projects/src:
       total 12
-      -rwxrwxrwx 1 user user    8 Jun 23 10:00 main.js
-      -rw-r--r-- 1 user user    8 Jun  1 09:00 util.js
-      drwxr-xr-x 2 user user 4096 Jun 26 10:00 vendor
+      -rwxrwxrwx 1 user user    8 Nov 23 10:00 main.js
+      -rw-r--r-- 1 user user    8 Nov  1 09:00 util.js
+      drwxr-xr-x 2 user user 4096 Nov 26 10:00 vendor
 
       projects/src/vendor:
       total 4
-      -rw-r--r-- 1 user user 7 Jun 22 10:00 lib.js
+      -rw-r--r-- 1 user user 7 Nov 22 10:00 lib.js
 sections:
   - title: "Matching by name"
     intro: >-
@@ -314,7 +314,7 @@ sections:
           once per file.
         output: |2
           -rw------- 1 user user 5.0K May 31  2025 projects/backups/site-2026-01-01.tar.gz
-          -rw-r--r-- 1 user user 5.0K Jun 15 15:30 projects/backups/site-2026-06-01.tar.gz
+          -rw-r--r-- 1 user user 5.0K Nov 15 15:30 projects/backups/site-2026-06-01.tar.gz
         level: intermediate
       - title: "Batch multiple matches into fewer command invocations"
         code: find projects -type f -exec md5sum {} + | sort -k2
