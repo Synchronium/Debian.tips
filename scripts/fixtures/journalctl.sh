@@ -48,23 +48,30 @@ systemctl daemon-reload
 systemctl reset-failed backup-sync.service >/dev/null 2>&1
 systemctl start backup-sync.service >/dev/null 2>&1 || true
 
+# journald writes asynchronously, so an example can read the journal before a line has landed
+# in it. Each wait below polls for its lines rather than sleeping a fixed interval: under load a
+# fixed wait is either too short, which fails the page intermittently, or too long, which it
+# pays on every one of the examples.
+#
+# systemd's own account of backup-sync failing, whose last line is "Failed to start", has to be
+# in the journal before the tagged entries below are written. It reaches journald on systemd's
+# own socket and the tagged entries on another, so sending them while it is still in flight can
+# land "Failed to start" after them, and the examples reading the last few entries of the whole
+# journal then find it where they expect a tagged line. systemd's messages arrive in the order
+# it sent them, so once the last one is in, every earlier one is.
+for _ in $(seq 1 100); do
+  journalctl -u backup-sync --no-pager -o cat 2>/dev/null | grep -q "^Failed to start" && break
+  sleep 0.05
+done
+
 # Entries with a known tag and known priorities, for the -t and -p examples. systemd-cat
-# tags them the way a program logging through the journal would.
+# tags them the way a program logging through the journal would. Written last, so they are the
+# newest entries in the journal.
 echo "deploy 4a91c2 finished in 4.2s" | systemd-cat -t deploy-agent -p info
 echo "retrying upload, attempt 2 of 3" | systemd-cat -t deploy-agent -p warning
 echo "upload failed: no space left on device" | systemd-cat -t deploy-agent -p err
 
-# journald writes asynchronously, so an example can read the journal before the lines above
-# have landed in it. Waiting for them to appear rather than sleeping a fixed interval: under
-# load a fixed wait is either too short, which fails the page intermittently, or too long,
-# which it pays on every one of the examples.
-# Both halves have to have landed: the three tagged entries, and systemd's own account of
-# backup-sync failing, whose last line is "Failed to start". An example counting errors by
-# unit sees a different number depending on how much of the latter has arrived.
 for _ in $(seq 1 100); do
-  tagged=$(journalctl -t deploy-agent -n 3 --no-pager -o cat 2>/dev/null | wc -l)
-  if [ "$tagged" = 3 ] && journalctl -u backup-sync --no-pager -o cat 2>/dev/null | grep -q "^Failed to start"; then
-    break
-  fi
+  [ "$(journalctl -t deploy-agent -n 3 --no-pager -o cat 2>/dev/null | wc -l)" = 3 ] && break
   sleep 0.05
 done
