@@ -23,9 +23,16 @@ chage -d 2026-09-01 tips-ops
 # Started once and left running, like every long-lived process a fixture starts, because a killed
 # one would stay behind as a zombie under the container's `sleep infinity`. Port 2222 rather than
 # 22, so nothing about it depends on what else might be listening.
+#
+# 127.0.0.1 is exempt from sshd's per-source penalties. Without the exemption, sshd counts every
+# refused login against the address it came from and, past a threshold, turns away every
+# connection from it for a while, whether or not that login would succeed. Every example here
+# connects from 127.0.0.1, and several are refused on purpose, so which later example gets turned
+# away would depend on how fast the replay ran.
 mkdir -p /run/sshd
 [ -f /etc/ssh/ssh_host_ed25519_key ] || ssh-keygen -A >/dev/null
-pgrep -x sshd >/dev/null || /usr/sbin/sshd -p 2222 -o ListenAddress=127.0.0.1
+pgrep -x sshd >/dev/null ||
+  /usr/sbin/sshd -p 2222 -o ListenAddress=127.0.0.1 -o PerSourcePenaltyExemptList=127.0.0.1
 
 # Root's key, and a config entry naming the server, so an example reads `ssh tips-server` rather
 # than a line of options. The host key goes into known_hosts here, because otherwise `ssh` prints
